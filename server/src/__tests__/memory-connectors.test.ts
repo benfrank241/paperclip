@@ -17,6 +17,22 @@ describe("memory tool governance", () => {
   ])("classifies %s %s even with a misleading read hint", (provider, name, expected) => {
     expect(classifyRisk({ name, annotations: { readOnlyHint: true } }, provider)).toBe(expected);
   });
+  it.each([
+    "delete_bank", "clear_memories", "invalidate_memory", "clear_mental_model", "delete_mental_model",
+    "delete_directive", "delete_document", "update_document", "delete_memory", "delete_page_node",
+    "delete_knowledge_bank", "delete_knowledge_document",
+  ])("keeps Hindsight %s destructive with or without provider hints", (name) => {
+    for (const annotations of [undefined, { readOnlyHint: true }, { readOnlyHint: false, destructiveHint: false }]) {
+      expect(classifyRisk({ name, annotations }, "hindsight")).toBe("destructive");
+    }
+  });
+  it.each([
+    ["recall", "read"], ["reflect", "read"], ["list_banks", "read"], ["search_docs", "read"],
+    ["retain", "write"], ["update_memory", "write"], ["cancel_operation", "write"],
+    ["future_unknown_action", "write"],
+  ])("classifies Hindsight %s as %s", (name, expected) => {
+    expect(classifyRisk({ name }, "hindsight")).toBe(expected);
+  });
   it("keeps the approved Cognee bridge free of runtime package resolution", () => {
     expect(COGNEE_STDIO_TEMPLATE.command).toBeNull();
     expect(COGNEE_STDIO_TEMPLATE.args).toEqual([]);

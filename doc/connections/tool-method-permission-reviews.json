@@ -7090,8 +7090,8 @@
       "supportedActions": "Recall and save memory in the organization selected at provider consent. A bank argument selects a bank; the grant reaches every bank in that organization.",
       "evidence": [
         "https://docs.hindsight.ai/cloud/mcp/",
-        "https://api.hindsight.vectorize.io/.well-known/oauth-protected-resource",
-        "https://api.hindsight.vectorize.io/.well-known/oauth-authorization-server"
+        "https://api.hindsight.ai/.well-known/oauth-protected-resource",
+        "https://api.hindsight.ai/.well-known/oauth-authorization-server"
       ],
       "reviewedAt": "2026-10-09",
       "liveProof": "not-run"
