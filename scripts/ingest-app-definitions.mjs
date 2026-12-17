@@ -1109,6 +1109,7 @@ const categoryBySlug = {
   zep: "ai",
   supermemory: "ai",
   honcho: "ai",
+  hindsight: "ai",
   miro: "productivity",
   mixpanel: "analytics",
   netlify: "developer",
@@ -1405,6 +1406,16 @@ const specialMethodsFor = (entry) => {
     grantKinds: ["user"],
     defaults: { serverUrl: entry.serverUrl, scopesHint: ["openid", "profile", "email", "offline_access"] },
     guidanceMd: "Sign in to Supermemory, then choose a workspace, read or write access, and optional tags. Use a separate space for unrelated work.",
+  })];
+  // A bank argument selects a Hindsight bank; it does not scope the grant.
+  if (entry.slug === "hindsight") return [oauthMethodFor(entry, "mcp-oauth", entry.serverUrl, {
+    grantKinds: ["user"],
+    defaults: { serverUrl: entry.serverUrl, scopesHint: ["openid", "profile", "email", "offline_access"] },
+    guidanceMd: "Sign in to Hindsight and choose the organization to authorize. Memory is organized into banks; the connection reaches every bank in the authorized organization, so authorize an organization that contains only the banks agents should see.",
+    warnings: [
+      entry.prerequisite,
+      "The grant covers every bank in the authorized organization. Bank arguments select a bank; they do not enforce isolation between them.",
+    ],
   })];
   if (entry.slug === "fireflies")
     return [
@@ -1909,7 +1920,7 @@ for (const entry of researchManifest.entries) {
     schemaVersion: 1,
     slug: entry.slug,
     name: entry.name,
-    description: ({ "21st-dev": "Search UI components, retrieve code, and generate designs with 21st Dev.", neon: "Manage Postgres projects and branches, run SQL, and inspect schemas in Neon.", ditto: "Search and reuse approved product copy, follow your style guide, and edit and translate text.", gauge: "Track how AI answers mention your brand, research keywords and traffic, and run content workflows.", superagent: "Review security findings, start red-team reports, and score content and packages before agents trust them.", mem0: "Remember preferences, conversations, events, and agent state.", zep: "Retrieve temporal graph memory and authorized business context.", supermemory: "Search and save shared memories, documents, and profiles.", honcho: "Remember conversations and retrieve context about peers.", telem: "Search the web and read pages across many search providers with one API key." })[entry.slug] ?? (entry.slug === "fireflies"
+    description: ({ "21st-dev": "Search UI components, retrieve code, and generate designs with 21st Dev.", neon: "Manage Postgres projects and branches, run SQL, and inspect schemas in Neon.", ditto: "Search and reuse approved product copy, follow your style guide, and edit and translate text.", gauge: "Track how AI answers mention your brand, research keywords and traffic, and run content workflows.", superagent: "Review security findings, start red-team reports, and score content and packages before agents trust them.", mem0: "Remember preferences, conversations, events, and agent state.", zep: "Retrieve temporal graph memory and authorized business context.", supermemory: "Search and save shared memories, documents, and profiles.", honcho: "Remember conversations and retrieve context about peers.", hindsight: "Recall and save durable facts, observations, and knowledge pages across agents.", telem: "Search the web and read pages across many search providers with one API key." })[entry.slug] ?? (entry.slug === "fireflies"
       ? "Search meeting transcripts, read summaries and action items, and connect meeting-ready routines."
       : `Connect ${entry.name}'s provider-hosted MCP server.`),
     categories: [categoryBySlug[entry.slug] ?? "other"],

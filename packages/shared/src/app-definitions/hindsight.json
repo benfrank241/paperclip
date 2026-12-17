@@ -13,7 +13,7 @@
   "urlPatterns": [
     "https://api.hindsight.vectorize.io/*"
   ],
-  "docsUrl": "https://hindsight.vectorize.io/sdks/mcp",
+  "docsUrl": "https://docs.hindsight.ai/cloud/mcp/",
   "redirectConstraints": "https-or-loopback-http",
   "methods": [
     {
@@ -37,7 +37,7 @@
       "riskTier": "S3",
       "label": "Sign in with Hindsight",
       "consoleLinks": {
-        "docs": "https://hindsight.vectorize.io/sdks/mcp"
+        "docs": "https://docs.hindsight.ai/cloud/mcp/"
       },
       "warnings": [
         "Sign in to Hindsight and select the organization this connection may access. The hosted MCP uses OAuth with dynamic client registration, not a developer API key.",
